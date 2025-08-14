@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Vamos a España! - Impara lo Spagnolo</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#D32F2F">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="¡Vamos a España!">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🇪🇸</text></svg>">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="spanish-flag">🇪🇸</div>
+            <h1>¡Vamos a España!</h1>
+            <div class="loading-spinner"></div>
+            <p>Preparando la tua avventura spagnola...</p>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div id="app" class="app-container" style="display: none;">
+        
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="flag">🇪🇸</span>
+                    <h1>¡Vamos a España!</h1>
+                </div>
+                <div class="user-stats">
+                    <div class="stat">
+                        <i class="fas fa-fire"></i>
+                        <span id="streak-count">0</span>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-star"></i>
+                        <span id="xp-count">0</span>
+                    </div>
+                    <div class="level-indicator">
+                        <span id="user-level">Principiante</span>
+                    </div>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="overall-progress"></div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-btn active" data-screen="home">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </button>
+            <button class="nav-btn" data-screen="lessons">
+                <i class="fas fa-book"></i>
+                <span>Lezioni</span>
+            </button>
+            <button class="nav-btn" data-screen="progress">
+                <i class="fas fa-chart-line"></i>
+                <span>Progressi</span>
+            </button>
+            <button class="nav-btn" data-screen="emergency">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span>SOS</span>
+            </button>
+        </nav>
+
+        <!-- Home Screen -->
+        <main id="home-screen" class="screen active">
+            <div class="welcome-section">
+                <div class="welcome-message">
+                    <h2>¡Hola! Benvenuta nella tua avventura spagnola! 🌟</h2>
+                    <p>Tra poco sarai in Spagna! Preparati con 10 lezioni essenziali per vivere al meglio il tuo mese iberico.</p>
+                </div>
+                
+                <div class="daily-lesson-card">
+                    <div class="card-header">
+                        <h3>Lezione di Oggi</h3>
+                        <div class="day-indicator">
+                            <span>Giorno</span>
+                            <span id="current-day">1</span>
+                        </div>
+                    </div>
+                    <div class="lesson-preview" id="today-lesson">
+                        <div class="lesson-icon">👋</div>
+                        <div class="lesson-info">
+                            <h4>Saluti e Presentazioni</h4>
+                            <p>Impara a presentarti e salutare in spagnolo</p>
+                            <div class="lesson-stats">
+                                <span><i class="fas fa-clock"></i> 15-20 min</span>
+                                <span><i class="fas fa-star"></i> +100 XP</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="start-lesson-btn" id="start-today-lesson">
+                        <i class="fas fa-play"></i>
+                        Inizia Lezione
+                    </button>
+                </div>
+
+                <div class="quick-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">🔥</div>
+                        <div class="stat-info">
+                            <span class="stat-number" id="home-streak">0</span>
+                            <span class="stat-label">Giorni di fila</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🏆</div>
+                        <div class="stat-info">
+                            <span class="stat-number" id="home-badges">0</span>
+                            <span class="stat-label">Badge ottenuti</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⭐</div>
+                        <div class="stat-info">
+                            <span class="stat-number" id="home-xp">0</span>
+                            <span class="stat-label">Punti XP</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Lessons Screen -->
+        <main id="lessons-screen" class="screen">
+            <div class="screen-header">
+                <h2>Le Tue 10 Lezioni</h2>
+                <p>Ogni lezione ti prepara per situazioni reali in Spagna</p>
+            </div>
+            
+            <div class="lessons-grid" id="lessons-list">
+                <!-- Lessons will be populated by JavaScript -->
+            </div>
+        </main>
+
+        <!-- Progress Screen -->
+        <main id="progress-screen" class="screen">
+            <div class="screen-header">
+                <h2>I Tuoi Progressi</h2>
+                <p>Traccia il tuo percorso verso la padronanza dello spagnolo</p>
+            </div>
+            
+            <div class="progress-content">
+                <div class="level-section">
+                    <div class="current-level">
+                        <div class="level-icon">🌟</div>
+                        <div class="level-info">
+                            <h3 id="progress-level">Principiante</h3>
+                            <div class="level-progress">
+                                <div class="level-bar">
+                                    <div class="level-fill" id="level-progress-bar"></div>
+                                </div>
+                                <span id="level-progress-text">0 / 100 XP</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="badges-section">
+                    <h3>🏆 I Tuoi Badge</h3>
+                    <div class="badges-grid" id="badges-container">
+                        <!-- Badges will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <div class="calendar-section">
+                    <h3>📅 Calendario di Studio</h3>
+                    <div class="study-calendar" id="study-calendar">
+                        <!-- Calendar will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <div class="stats-section">
+                    <h3>📊 Statistiche</h3>
+                    <div class="detailed-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Tempo totale di studio:</span>
+                            <span class="stat-value" id="total-study-time">0 min</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Lezioni completate:</span>
+                            <span class="stat-value" id="completed-lessons">0 / 10</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Accuratezza media quiz:</span>
+                            <span class="stat-value" id="quiz-accuracy">0%</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Parole apprese:</span>
+                            <span class="stat-value" id="words-learned">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Emergency Screen -->
+        <main id="emergency-screen" class="screen">
+            <div class="screen-header emergency-header">
+                <h2>🚨 Frasi di Emergenza</h2>
+                <p>Accesso rapido alle frasi più importanti</p>
+            </div>
+            
+            <div class="emergency-content">
+                <div class="emergency-categories">
+                    <div class="emergency-category">
+                        <h3>🏥 Salute e Emergenze</h3>
+                        <div class="emergency-phrases">
+                            <div class="emergency-phrase">
+                                <span class="phrase-text">¡Ayuda, por favor!</span>
+                                <span class="phrase-translation">Aiuto, per favore!</span>
+                                <button class="play-audio" data-text="¡Ayuda, por favor!">🔊</button>
+                            </div>
+                            <div class="emergency-phrase">
+                                <span class="phrase-text">Necesito un médico</span>
+                                <span class="phrase-translation">Ho bisogno di un medico</span>
+                                <button class="play-audio" data-text="Necesito un médico">🔊</button>
+                            </div>
+                            <div class="emergency-phrase">
+                                <span class="phrase-text">¿Dónde está el hospital?</span>
+                                <span class="phrase-translation">Dov'è l'ospedale?</span>
+                                <button class="play-audio" data-text="¿Dónde está el hospital?">🔊</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="emergency-category">
+                        <h3>🚔 Sicurezza</h3>
+                        <div class="emergency-phrases">
+                            <div class="emergency-phrase">
+                                <span class="phrase-text">Llame a la policía</span>
+                                <span class="phrase-translation">Chiami la polizia</span>
+                                <button class="play-audio" data-text="Llame a la policía">🔊</button>
+                            </div>
+                            <div class="emergency-phrase">
+                                <span class="phrase-text">He perdido mi pasaporte</span>
+                                <span class="phrase-translation">Ho perso il passaporto</span>
+                                <button class="play-audio" data-text="He perdido mi pasaporte">🔊</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="emergency-category">
+                        <h3>📞 Numeri Utili</h3>
+                        <div class="emergency-numbers">
+                            <div class="emergency-number">
+                                <span class="number">112</span>
+                                <span class="description">Emergenze generali</span>
+                            </div>
+                            <div class="emergency-number">
+                                <span class="number">091</span>
+                                <span class="description">Polizia Nazionale</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Lesson Modal -->
+        <div id="lesson-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="lesson-modal-title">Lezione</h3>
+                    <button class="close-modal" id="close-lesson-modal">&times;</button>
+                </div>
+                <div class="modal-body" id="lesson-modal-body">
+                    <!-- Lesson content will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Achievement Toast -->
+        <div id="achievement-toast" class="achievement-toast">
+            <div class="achievement-content">
+                <div class="achievement-icon">🏆</div>
+                <div class="achievement-text">
+                    <h4 id="achievement-title">Nuovo Badge!</h4>
+                    <p id="achievement-description">Hai sbloccato un nuovo traguardo!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/lessons.js"></script>
+    <script src="js/gamification.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
